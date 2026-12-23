@@ -1,0 +1,26 @@
+{
+	"required": true,
+	"package": "dev.squadlobby.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"GuiMixin",
+		"HudMixin",
+		"GuiRendererMixin",
+		"MinecraftTickMixin",
+		"MusicManagerMixin",
+		"ScreenThemeMixin",
+		"ScreenFallbackMixin",
+		"WidgetThemeMixins$Button",
+		"WidgetThemeMixins$Slider",
+		"WidgetThemeMixins$TextBox",
+		"PlayerInfoSkinMixin",
+		"LocalPlayerSkinMixin",
+		"SquadCommandMixin",
+		"LoadingScreenMixin$Base",
+		"LoadingScreenMixin$Level",
+		"LoadingScreenMixin$Message"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
