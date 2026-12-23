@@ -1,0 +1,161 @@
+<p align="center">
+  <img src="src/main/resources/assets/squadlobby/icon.png" width="128" alt="Squadfall icon">
+</p>
+
+<h1 align="center">Squadfall</h1>
+
+<p align="center">A lobby for you and your friends, instead of the Minecraft main menu.<br>by lwykq</p>
+
+![The Squadfall lobby](screenshots/lobby.jpg)
+
+This is a mod for Minecraft Java. You open the game and you're standing in a lobby, with your friends next to you. When everyone in the squad has hit READY, it counts down from 4 and you all join the same server.
+
+It's for Minecraft 26.2 and 26.3 with Fabric. The server doesn't need the mod. Your friends do, if they want to be in your squad.
+
+## Squads
+
+Up to 8 people fit in a squad. Give your friends the 6 character code or invite them by name. If you turn on "Public squad", friends can join without asking you first.
+
+The leader picks where you go. That can be any server from your normal Multiplayer list. It can also be one of the leader's singleplayer worlds, but then only people on the same Wi-Fi or network can get in.
+
+Already in a game? Press Esc. There's a READY UP button for the next one, once your squad has picked something.
+
+You can also chat, send private messages, and mute or block people.
+
+![Picking a server for the squad](screenshots/modes.jpg)
+
+## Skins and emotes
+
+There are 28 outfits. They get painted over your own skin, so your face and hair stay. Your own skin files work too. On top of that there are 14 hats, 9 things for your back and 46 emotes.
+
+If someone in your squad is doing a looping dance and you start the same one, you join in on the same beat.
+
+![The locker with outfits](screenshots/locker.jpg)
+
+## Levels and the shop
+
+The pass has 100 levels and it's free. You get XP and coins for playing, for challenges and from one spin a day. You spend the coins in the item shop, which changes every day. There's nothing to buy with real money.
+
+| ![The free pass](screenshots/pass.jpg) | ![The item shop](screenshots/shop.jpg) |
+|---|---|
+
+## Themes
+
+The lobby has 14 themes, and each one has its own music. On AUTO it follows the date, so you get Halloween in October and Christmas in December. Five of them unlock as you level up.
+
+![Picking a theme](screenshots/themes.jpg)
+
+## Install
+
+You need Java 25 and a current Fabric Loader (it was tested with 0.20.1). You don't need Fabric API.
+
+1. Make a Fabric profile in your launcher, for one of the Minecraft versions above.
+2. Download the Squadfall file for that exact version.
+3. Put it in the `mods` folder of that profile.
+4. If there's an older `squadfall-` or `squadlobby-` file in there, delete it.
+5. Start the game.
+
+If your launcher shows its own menu and you don't see the lobby, click the small **SQUADFALL LOBBY** button at the bottom left. It remembers that.
+
+For the normal Minecraft menu, click **Classic** at the bottom left. **BACK TO SQUADFALL** brings you back.
+
+There are chat commands too. Type `/sf` in a game to see them. They stay in the mod, the server doesn't get them.
+
+## Read this before you install it
+
+The most important things:
+
+- It connects to public message relays when the game starts, and you can't turn that off. If you don't want that, don't use the mod.
+- Chat, private messages and your status are **not private**. Don't send passwords, addresses or anything else personal.
+- When you equip an outfit or skin, it changes the skin on your real Minecraft account.
+- I have admin tools that work on everyone who uses the mod. One of them takes you out of the game you're in.
+
+And here's all of it.
+
+### The relays
+
+Squadfall has no server of its own. Everything goes through free public MQTT relays that anyone can connect to. The mod keeps two connected and has a third as backup:
+
+- `broker.emqx.io`
+- `broker.hivemq.com`
+- `test.mosquitto.org`
+
+They're run by other people, not by me. Whoever runs them can see your IP address.
+
+### What gets sent
+
+To your squad, every 2 seconds, even when you're alone in it:
+
+- your Minecraft name and account id
+- if you're ready, away or in a game
+- the address of the server you're on
+- your emote, level and colours
+
+Your squad chat, reactions, lobby skin and the squad settings go the same way.
+
+As your status, about every 12 seconds:
+
+- your name, what you're doing and the server you're on
+- the server you play on most
+- your level, XP this week, hours played, number of games and badges
+- your profile card, with the bio you wrote
+- your squad code, if the squad is public
+
+There's no friend request for this. Anyone with the mod who adds your name can see your status. In your profile, under ABOUT & PRIVACY, you can hide your server, your most played server, your level, or that you're online at all. Your squad and people you invite still get the server address.
+
+Private messages, invites and gifts go to the other person's inbox on the relay. If they're offline, up to 20 of your messages wait there until they've got them. Gifts wait there too.
+
+If you open one of your worlds for the squad, the address of your PC in your home network gets sent as well.
+
+### Why it isn't private
+
+It's all scrambled, but the keys can be worked out. The key for your squad comes from the squad code, so anyone with the code can read along. The key for your status and messages comes from your Minecraft account id, and anyone can look that up. Someone who knows how the mod works could read your messages, or write to you and pretend to be a friend.
+
+### Mojang
+
+- Names are looked up at `api.mojang.com` or `api.minecraftservices.com`.
+- Skins are loaded from `sessionserver.mojang.com` and `textures.minecraft.net`.
+- When you equip a skin or outfit, or wear a saved loadout, it's uploaded to your Minecraft account through `api.minecraftservices.com`. That uses the login your game already has. The login goes to Minecraft's own service and nowhere else.
+
+The lobby also pings the servers in your Multiplayer list, like the normal Multiplayer screen.
+
+### Admin tools
+
+I own the mod, and I can make other people admins. Admins can do this to anyone who uses Squadfall:
+
+- give levels, coins and items
+- reset your look or your locker (that takes away your shop items)
+- show you a message
+- take you out of the world or server you're in
+
+Only I can ban someone from squads, friends and messages, and add or remove admins.
+
+You get a notification when any of this happens to you. If you're offline, most commands wait until the next time you play, for up to 30 days. Your game also tells the admin what was done. The names and account ids of admins and banned players are sent to every copy of the mod.
+
+Admins can't open your files or run programs on your PC.
+
+### On your own PC
+
+Your level, coins, settings and up to 600 messages are in the `squadlobby` folder in your Minecraft folder. They're not encrypted.
+
+## Build it from the source
+
+You need JDK 25.
+
+```
+gradlew build
+```
+
+On Mac and Linux it's `./gradlew build`. The file ends up in `build/libs`. For another Minecraft version, add it like this:
+
+```
+gradlew build -Pminecraft_version=26.2
+```
+
+To test a squad alone, run `gradlew runClient` and `gradlew runClient2` at the same time.
+
+## Rights
+
+All rights reserved. The source is on GitHub so you can see how it works. Ask me first if you want to copy it, change it or upload it somewhere.
+
+Squadfall isn't an official Minecraft product. It's not approved by or connected to Mojang, Microsoft or Epic Games.
