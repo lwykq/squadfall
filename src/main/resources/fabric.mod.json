@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "squadlobby",
+	"version": "${version}",
+	"name": "Squadfall",
+	"description": "Squadfall: a squad lobby for Minecraft: pick a mode, change your look in the Locker, ready up.",
+	"authors": ["lwykq"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/squadlobby/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.squadlobby.client.SquadLobbyClient"]
+	},
+	"mixins": [
+		{ "config": "squadlobby.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${mc_dep}",
+		"java": ">=25"
+	}
+}
