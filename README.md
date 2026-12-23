@@ -57,7 +57,7 @@ You need Java 25 and a current Fabric Loader (it was tested with 0.20.1). You do
 
 If your launcher shows its own menu and you don't see the lobby, click the small **SQUADFALL LOBBY** button at the bottom left. It remembers that.
 
-For the normal Minecraft menu, click **Classic** at the bottom left. **BACK TO SQUADFALL** brings you back.
+For the normal Minecraft menu, click **Classic** at the bottom left. **BACK TO SQUADFALL** at the top left brings you back.
 
 There are chat commands too. Type `/sf` in a game to see them. They stay in the mod, the server doesn't get them.
 
@@ -101,7 +101,7 @@ As your status, about every 12 seconds:
 - your profile card, with the bio you wrote
 - your squad code, if the squad is public
 
-There's no friend request for this. Anyone with the mod who adds your name can see your status. In your profile, under ABOUT & PRIVACY, you can hide your server, your most played server, your level, or that you're online at all. Your squad and people you invite still get the server address.
+Your last status stays stored on the relays. There's no friend request for this either. Anyone with the mod who adds your name can see your status. In your profile, under ABOUT & PRIVACY, you can hide your server, your most played server, your level, or that you're online at all. Your squad and people you invite still get the server address.
 
 Private messages, invites and gifts go to the other person's inbox on the relay. If they're offline, up to 20 of your messages wait there until they've got them. Gifts wait there too.
 
@@ -146,7 +146,7 @@ You need JDK 25.
 gradlew build
 ```
 
-On Mac and Linux it's `./gradlew build`. The file ends up in `build/libs`. For another Minecraft version, add it like this:
+On Mac and Linux it's `sh gradlew build`. The file ends up in `build/libs`. For another Minecraft version, add it like this:
 
 ```
 gradlew build -Pminecraft_version=26.2
