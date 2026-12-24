@@ -1,0 +1,21 @@
+# Minecraft 26.1: screens, toasts and the overlay belong to Minecraft itself, not to Gui
+\.gui\.setScreen\( ==> .setScreen(
+\.gui\.screen\(\) ==> .screen
+\.gui\.toastManager\(\) ==> .getToastManager()
+\.gui\.overlay\(\) ==> .getOverlay()
+\.gui\.hud\.getChat\(\) ==> .gui.getChat()
+minecraft\.gameRenderer\.mainRenderTarget\(\) ==> minecraft.getMainRenderTarget()
+Screenshot\.grab\(mc, false\) ==> Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), msg -> {})
+\.publishServer\(net\.minecraft\.server\.MinecraftServer\.MultiplayerScope\.LAN, port\) ==> .publishServer(null, false, port)
+
+# there is no built-in Minecraft friends list yet: Squadfall's own friends list does the work
+import net\.minecraft\.client\.gui\.screens\.social\.PlayerSocialManager; ==> import dev.squadlobby.client.compat.NoMinecraftFriends;
+\bPlayerSocialManager\b ==> NoMinecraftFriends
+[\w.()]+\.getPlayerSocialManager\(\) ==> dev.squadlobby.client.compat.NoMinecraftFriends.INSTANCE
+
+# the character on the lobby pad is drawn from a PlayerModel
+[LobbyAvatar.java] new Model\.Simple\(models\.bakeLayer\(ModelLayers\.PLAYER\), RenderTypes::entityTranslucent\) ==> new PlayerModel(models.bakeLayer(ModelLayers.PLAYER), false)
+[LobbyAvatar.java] new Model\.Simple\(models\.bakeLayer\(ModelLayers\.PLAYER_SLIM\), RenderTypes::entityTranslucent\) ==> new PlayerModel(models.bakeLayer(ModelLayers.PLAYER_SLIM), true)
+[LobbyAvatar.java] Model\.Simple ==> PlayerModel
+[LobbyAvatar.java] import net\.minecraft\.client\.model\.Model; ==> import net.minecraft.client.model.player.PlayerModel;
+[LobbyAvatar.java] import net\.minecraft\.client\.renderer\.rendertype\.RenderTypes;\n ==> 
