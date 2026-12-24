@@ -1,0 +1,37 @@
+@include ../mc1.21.1/port.rules
+
+# Minecraft 1.20.1 (Java 17): lists don't have getFirst() and friends yet
+\.getFirst\(\) ==> .get(0)
+\b(conv|cards)\.getLast\(\) ==> $1.get($1.size() - 1)
+\bhistory\.removeFirst\(\) ==> history.remove(0)
+\b(list|recent)\.removeLast\(\) ==> $1.remove($1.size() - 1)
+\b(list|recent|l|games)\.addFirst\( ==> $1.add(0, 
+\bMath\.clamp\( ==> dev.squadlobby.client.compat.Compat.clamp(
+ResourceLocation\.(?:fromNamespaceAndPath|withDefaultNamespace)\( ==> new ResourceLocation(
+
+# skins
+net\.minecraft\.client\.resources\.PlayerSkin\b ==> dev.squadlobby.client.compat.PlayerSkin
+\b(mc|minecraft)\.getSkinManager\(\)\.lookupInsecure\( ==> dev.squadlobby.client.compat.Compat.accountSkin(
+\b(mc|minecraft)\.getGameProfile\(\) ==> $1.getUser().getGameProfile()
+
+# servers and worlds
+ServerData\.Type\.OTHER ==> false
+\bServerData\.State\b ==> dev.squadlobby.client.compat.ServerState
+\bmode\.data\.setState\((.*)\); ==> dev.squadlobby.client.compat.ServerState.set(mode.data, $1);
+\bdata\.state\(\) ==> dev.squadlobby.client.compat.ServerState.of(data)
+\(\) -> mc\.execute\(\(\) -> onPinged\(mode\)\),\s+\(\) -> mc\.execute\(\(\) -> onPinged\(mode\)\)\); ==> () -> mc.execute(() -> onPinged(mode)));
+(startConnecting\(.*), false, null\); ==> $1, false);
+\.openWorld\(id, \(\) -> mc\.setScreen\(parent\)\); ==> .loadLevel(parent, id);
+\.hasCommands\(\) ==> .hasCheats()
+
+# screens and widgets
+\bGenericMessageScreen\b ==> GenericDirtMessageScreen
+screens\.options\.VideoSettingsScreen\(new LobbyScreen\(\), mc, ==> screens.VideoSettingsScreen(new LobbyScreen(), 
+pause\.showsPauseMenu\(\) ==> pause.children().size() > 1
+@Override\s+public void renderBackground\(GuiGraphics g, int mouseX ==> public void renderBackground(GuiGraphics g, int mouseX
+public boolean mouseScrolled\(double (\w+), double (\w+), double \w+, double (\w+)\) ==> public boolean mouseScrolled(double $1, double $2, double $3)
+super\.mouseScrolled\(mx, my, sx, sy\) ==> super.mouseScrolled(mx, my, sy)
+[LobbyAvatar.java] \bsetHeight\(h\); ==> this.height = h;
+[LobbyAvatar.java] \bgetRight\(\) ==> (getX() + getWidth())
+[LobbyAvatar.java] \bgetBottom\(\) ==> (getY() + getHeight())
+[LockerScreen.java] import net\.minecraft\.client\.gui\.components\.PlayerSkinWidget;\n ==> 
