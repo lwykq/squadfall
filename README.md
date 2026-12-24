@@ -12,7 +12,15 @@ This is a mod for Minecraft Java. You open the game and you're standing in a lob
 
 It's free and works with Minecraft 1.20 to 26.4.1. Read [what it sends and changes](#read-this-before-you-install-it) first, it's important.
 
+Here's what it looks like (43 seconds, with sound, the names and servers in it are made up):
+
+https://github.com/user-attachments/assets/cb0687b7-26aa-4dbd-bd46-c436d64382cd
+
 ## Install
+
+Rather watch it? This shows every step on Windows in 48 seconds:
+
+https://github.com/user-attachments/assets/0c419320-3628-439b-9723-c7433ad647dd
 
 1. Get Fabric, that's what loads the mod: [fabricmc.net/use/installer](https://fabricmc.net/use/installer/). Open it, pick your Minecraft version and press Install. Already have Fabric? Skip this.
 2. Download Squadfall for the same Minecraft version:
