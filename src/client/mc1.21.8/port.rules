@@ -1,0 +1,35 @@
+@include ../mc1.21.10/port.rules
+
+# Minecraft 1.21.8: skins are plain texture names, and the model type is PlayerSkin.Model
+net\.minecraft\.world\.entity\.player\.PlayerSkin\b ==> net.minecraft.client.resources.PlayerSkin
+import net\.minecraft\.world\.entity\.player\.PlayerModelType; ==> import net.minecraft.client.resources.PlayerSkin;
+net\.minecraft\.world\.entity\.player\.PlayerModelType\b ==> net.minecraft.client.resources.PlayerSkin.Model
+(?<![.\w])PlayerModelType\b ==> PlayerSkin.Model
+import net\.minecraft\.core\.ClientAsset;\n ==> 
+PlayerSkin\.insecure\(new ClientAsset\.ResourceTexture\((\w+), \w+\), null, null, ==> dev.squadlobby.client.compat.Compat.skin($1,
+PlayerSkin\.insecure\(tex, null, null, model\) ==> dev.squadlobby.client.compat.Compat.skin(tex, model)
+ClientAsset\.Texture tex ==> ResourceLocation tex
+new ClientAsset\.ResourceTexture\(builtinPath\(model\)\) ==> builtinPath(model).withPath(p -> "textures/" + p + ".png")
+new ClientAsset\.ResourceTexture\(customTexture, customTexture\) ==> customTexture
+\.body\(\)\.texturePath\(\) ==> .texture()
+\.createLookup\(((?:[^()]|\(\)|\([^()]*\))+), false\) ==> .lookupInsecure($1)
+getProfile\(\)\.id\(\) ==> getProfile().getId()
+
+# keys and clicks arrive as plain numbers instead of events
+net\.minecraft\.client\.input\.(KeyEvent|MouseButtonEvent)\b ==> dev.squadlobby.client.compat.$1
+import net\.minecraft\.client\.input\.InputWithModifiers;\n ==> 
+@Override\s+public boolean keyPressed\(KeyEvent event\) \{ ==> @Override\n	public boolean keyPressed(int key, int scan, int mods) { return keyPressed(new KeyEvent(key, scan, mods)); }\n\n	public boolean keyPressed(KeyEvent event) {
+super\.keyPressed\(event\) ==> super.keyPressed(event.key(), event.scancode(), event.modifiers())
+@Override\s+public boolean mouseClicked\(([\w.]*MouseButtonEvent) event, boolean doubleClick\) \{ ==> @Override\n	public boolean mouseClicked(double mx, double my, int button) { return mouseClicked(new $1(mx, my, button), false); }\n\n	public boolean mouseClicked($1 event, boolean doubleClick) {
+super\.mouseClicked\(event, doubleClick\) ==> super.mouseClicked(event.x(), event.y(), event.button())
+protected void onDrag\(MouseButtonEvent event, double dx, double dy\) ==> protected void onDrag(double mouseX, double mouseY, double dx, double dy)
+public void onPress\(InputWithModifiers input\) ==> public void onPress()
+[DevTour.java] \.onPress\(new dev\.squadlobby\.client\.compat\.KeyEvent\(257, 0, 0\)\) ==> .onPress()
+[DevTour.java] new net\.minecraft\.client\.input\.CharacterEvent\(ch, 0\) ==> ch, 0
+
+\b(g|graphics)\.submitOutline\( ==> $1.renderOutline(
+openFresh\(mc, \(\) -> mc\.setScreen\(null\)\) ==> openFresh(mc, null)
+openFresh\(minecraft, \(\) -> minecraft\.setScreen\(this\)\) ==> openFresh(minecraft, this)
+\b(mc|minecraft)\.disconnectFromWorld\(([^;]*)\); ==> dev.squadlobby.client.compat.Compat.leaveWorld($1, $2);
+[LoadingScreenMixin.java] LevelLoadingScreen ==> ReceivingLevelScreen
+[LoadingScreenMixin.java] self instanceof ProgressScreen\) ==> self instanceof ProgressScreen || self instanceof net.minecraft.client.gui.screens.LevelLoadingScreen)
