@@ -1,0 +1,19 @@
+@include ../mc1.21.4/port.rules
+
+# Minecraft 1.21.1: older drawing calls
+\b(g|graphics)\.blit\((?:net\.minecraft\.client\.renderer\.)?RenderType::guiTextured, ==> dev.squadlobby.client.compat.Compat.blit($1,
+\b(g|graphics)\.drawWordWrap\( ==> dev.squadlobby.client.compat.Compat.wordWrap($1, 
+[ScreenThemeMixin.java] noBlur\(CallbackInfo ci\) ==> noBlur(float partialTick, CallbackInfo ci)
+[DevTour.java] \.getPixel\( ==> .getPixelRGBA(
+
+# the character on the lobby pad
+[LobbyAvatar.java] import net\.minecraft\.client\.model\.PlayerModel; ==> import dev.squadlobby.client.compat.PlayerFigure;
+[LobbyAvatar.java] \bPlayerModel\b ==> PlayerFigure
+
+# pop-ups
+\.getToastManager\(\) ==> .getToasts()
+[SquadToast.java] import net\.minecraft\.client\.gui\.components\.toasts\.ToastManager; ==> import net.minecraft.client.gui.components.toasts.ToastComponent;
+[SquadToast.java] @Override\s+public Visibility getWantedVisibility ==> public Visibility getWantedVisibility
+[SquadToast.java] @Override\s+public void update\(ToastManager ==> public void update(ToastComponent
+[SquadToast.java] public void render\(GuiGraphics g, Font font, long fullyVisibleForMs\) \{ ==> public Visibility render(GuiGraphics g, ToastComponent manager, long fullyVisibleForMs) {\n		update(manager, fullyVisibleForMs);
+[SquadToast.java] draw\(g, font, fullyVisibleForMs\);\s+g\.pose\(\)\.popPose\(\); ==> draw(g, manager.getMinecraft().font, fullyVisibleForMs);\n		g.pose().popPose();\n		return wanted;
