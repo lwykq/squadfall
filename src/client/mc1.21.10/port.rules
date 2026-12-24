@@ -1,0 +1,13 @@
+@include ../mc1.21.11/port.rules
+
+# Minecraft 1.21.10
+\bIdentifier\b ==> ResourceLocation
+org\.jspecify\.annotations\.Nullable ==> org.jetbrains.annotations.Nullable
+net\.minecraft\.client\.model\.player\.PlayerModel ==> net.minecraft.client.model.PlayerModel
+\b(g|graphics)\.renderOutline\( ==> $1.submitOutline(
+\brenderContents\b ==> renderWidget
+[ServerModes.java] import net\.minecraft\.server\.network\.EventLoopGroupHolder;\n ==> 
+[ServerModes.java] \(\) -> mc\.execute\(\(\) -> onPinged\(mode\)\),\s+EventLoopGroupHolder\.remote\(mc\.options\.useNativeTransport\(\)\)\); ==> () -> mc.execute(() -> onPinged(mode)));
+[EmoteWheelScreen.java] lobby\.resize\(width, height\) ==> lobby.resize(minecraft, width, height)
+[ScreenFallbackMixin.java] "init\(II\)V" ==> "init(Lnet/minecraft/client/Minecraft;II)V"
+[ScreenFallbackMixin.java] fallbackButton\(int w, int h, ==> fallbackButton(Minecraft mc, int w, int h,
