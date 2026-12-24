@@ -1,0 +1,29 @@
+# Minecraft 26.4: drawing methods no longer get the mouse position and frame time; the graphics object has them
+\((GuiGraphicsExtractor) (g|graphics), int mouseX, int mouseY, float (\w+)\)(\s*)\{ ==> ($1 $2)$4{\n		int mouseX = $2.mouseX(), mouseY = $2.mouseY();\n		float $3 = $2.partialTicks();
+\(GuiGraphicsExtractor g, int mouseX, int mouseY, float a, CallbackInfo ci\) ==> (GuiGraphicsExtractor g, CallbackInfo ci)
+\(GuiGraphicsExtractor g, float partialTick, CallbackInfo ci\) ==> (GuiGraphicsExtractor g, CallbackInfo ci)
+\blobby\.(extractRenderState|extractBackground)\(g, -1, -1, partialTick\) ==> g.extractWithoutMouse(() -> lobby.$1(g))
+\b(extractRenderState|extractBackground|extractWidgetRenderState|extractContents)\((g|graphics), mouseX, mouseY, \w+\) ==> $1($2)
+
+# drawing uses GuiPipeline now
+import net\.minecraft\.client\.renderer\.RenderPipelines; ==> import net.minecraft.client.gui.GuiPipeline;
+net\.minecraft\.client\.renderer\.RenderPipelines\.GUI_TEXTURED ==> net.minecraft.client.gui.GuiPipeline.TEXTURED
+\bRenderPipelines\.GUI_TEXTURED\b ==> GuiPipeline.TEXTURED
+
+# textures made by the mod
+import net\.minecraft\.client\.renderer\.texture\.DynamicTexture;\n ==> 
+(?:Minecraft\.getInstance\(\)|\bmc)\.getTextureManager\(\)\.register\(([\w.]+),\s*new (?:net\.minecraft\.client\.renderer\.texture\.)?DynamicTexture\((.*), (\w+)\)\); ==> dev.squadlobby.client.compat.Compat.texture($1, $2, $3);
+[DevTour.java] instanceof net\.minecraft\.client\.renderer\.texture\.DynamicTexture d && d\.getPixels\(\) != null\)\s+[^\n]*\n ==> == null) px = "none";\n
+
+# widgets, keys, mouse, sounds
+\baddRenderableOnly\( ==> ((dev.squadlobby.client.compat.DrawOnly) this).squadlobbyDrawOnly(
+\b(\w+)\.visible = ([^;]+); ==> $1.setVisible($2);
+\bisHoveredOrFocused\(\) ==> isHighlighted()
+new net\.minecraft\.client\.input\.KeyEvent\((\d+), 0, 0\) ==> new net.minecraft.client.input.KeyEvent($1, 0, 0, false)
+mc\.mouseHandler\.xpos\(\) / Math\.max\(1, win\.getScreenWidth\(\)\) ==> mc.mouseHandler.getScaledXPos(win) / Math.max(1, win.getGuiScaledWidth())
+mc\.mouseHandler\.ypos\(\) / Math\.max\(1, win\.getScreenHeight\(\)\) ==> mc.mouseHandler.getScaledYPos(win) / Math.max(1, win.getGuiScaledHeight())
+\bMth\.clamp\( ==> Math.clamp(
+[MenuMusic.java] forUI\(t\.instrument\(\)\.sound\.value\(\), ==> forUI(t.instrument().sound,
+[Sfx.java] forUI\(s, ==> forUI(net.minecraft.core.Holder.direct(s),
+[Sfx.java] UI_TOAST_CHALLENGE_COMPLETE, ==> UI_TOAST_CHALLENGE_COMPLETE.value(),
+\(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci\) ==> (GuiGraphicsExtractor graphics, CallbackInfo ci)
