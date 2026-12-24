@@ -1,0 +1,19 @@
+@include ../mc1.20.6/port.rules
+
+# Minecraft 1.20.3 and 1.20.4 (Java 17): lists don't have getFirst() and friends yet
+\.getFirst\(\) ==> .get(0)
+\b(conv|cards)\.getLast\(\) ==> $1.get($1.size() - 1)
+\bhistory\.removeFirst\(\) ==> history.remove(0)
+\b(list|recent)\.removeLast\(\) ==> $1.remove($1.size() - 1)
+\b(list|recent|l|games)\.addFirst\( ==> $1.add(0, 
+\bMath\.clamp\( ==> dev.squadlobby.client.compat.Compat.clamp(
+
+# servers and worlds
+\bServerData\.State\b ==> dev.squadlobby.client.compat.ServerState
+\bmode\.data\.setState\((.*)\); ==> dev.squadlobby.client.compat.ServerState.set(mode.data, $1);
+\bdata\.state\(\) ==> dev.squadlobby.client.compat.ServerState.of(data)
+\(\) -> mc\.execute\(\(\) -> onPinged\(mode\)\),\s+\(\) -> mc\.execute\(\(\) -> onPinged\(mode\)\)\); ==> () -> mc.execute(() -> onPinged(mode)));
+(startConnecting\(.*), false, null\); ==> $1, false);
+\.openWorld\(id, \(\) -> mc\.setScreen\(parent\)\); ==> .checkForBackupAndLoad(id, () -> mc.setScreen(parent));
+\.hasCommands\(\) ==> .hasCheats()
+\bGenericMessageScreen\b ==> GenericDirtMessageScreen
