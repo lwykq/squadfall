@@ -1,0 +1,20 @@
+@include ../mc1.21.8/port.rules
+
+# Minecraft 1.21.5: menus are drawn straight away, with the 3D matrix stack
+\.pose\(\)\.pushMatrix\(\) ==> .pose().pushPose()
+\.pose\(\)\.popMatrix\(\) ==> .pose().popPose()
+\.pose\(\)\.translate\(([^;]*)\); ==> .pose().translate($1, 0f);
+\.pose\(\)\.scale\(([^;]*)\); ==> .pose().scale($1, 1f);
+import net\.minecraft\.client\.renderer\.RenderPipelines; ==> import net.minecraft.client.renderer.RenderType;
+net\.minecraft\.client\.renderer\.RenderPipelines\.GUI_TEXTURED ==> net.minecraft.client.renderer.RenderType::guiTextured
+\bRenderPipelines\.GUI_TEXTURED\b ==> RenderType::guiTextured
+\b(g|graphics)\.submitSkinRenderState\( ==> dev.squadlobby.client.compat.Compat.character($1, 
+\.protocolVersion\(\) ==> .getProtocolVersion()
+[ScreenThemeMixin.java] noBlur\(GuiGraphics g, CallbackInfo ci\) ==> noBlur(CallbackInfo ci)
+[SquadToast.java] @Override\s+public float yPos ==> public float yPos
+[SquadToast.java] public void render\(GuiGraphics g, Font font, long fullyVisibleForMs\) \{ ==> public void render(GuiGraphics g, Font font, long fullyVisibleForMs) {\n		g.pose().pushPose();\n		g.pose().translate(0f, yPos(0), 0f);\n		draw(g, font, fullyVisibleForMs);\n		g.pose().popPose();\n	}\n\n	private void draw(GuiGraphics g, Font font, long fullyVisibleForMs) {
+[SquadCommandMixin.java] "sendUnattendedCommand" ==> "sendUnsignedCommand"
+[SquadCommandMixin.java] clickedCommand\(String command, Screen screenAfterCommand, CallbackInfo ci\) \{\s+if \(InGame\.handleCommand\(command\)\) ci\.cancel\(\); ==> clickedCommand(String command, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {\n		if (InGame.handleCommand(command)) cir.setReturnValue(true);
+
+# Screen.render paints the background itself here; Squadfall's screens do it first, before anything else (see GuiRendererMixin)
+public void render\(GuiGraphics g, int mouseX, int mouseY, float partialTick\) \{ ==> public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {\n		renderBackground(g, mouseX, mouseY, partialTick);
