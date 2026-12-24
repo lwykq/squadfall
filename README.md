@@ -10,7 +10,41 @@
 
 This is a mod for Minecraft Java. You open the game and you're standing in a lobby, with your friends next to you. When everyone in the squad has hit READY, it counts down from 4 and you all join the same server.
 
-It's for Minecraft 1.20, 1.20.1 and everything from 1.21 to 26.4.1 with Fabric. The server doesn't need the mod. Your friends do, if they want to be in your squad.
+It's free and works with Minecraft 1.20, 1.20.1 and 1.21 to 26.4.1. Read [what it sends and changes](#read-this-before-you-install-it) first, it's important.
+
+## Install
+
+1. Get Fabric, that's what loads the mod: [fabricmc.net/use/installer](https://fabricmc.net/use/installer/). Open it, pick your Minecraft version and press Install. Already have Fabric? Skip this.
+2. Download Squadfall for the same Minecraft version:
+
+| Your Minecraft | Click to download |
+|---|---|
+| 26.4, 26.4.1 | [squadfall-mc26.4.1-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc26.4.1-2.3.1.jar) |
+| 26.3 | [squadfall-mc26.3-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc26.3-2.3.1.jar) |
+| 26.2 | [squadfall-mc26.2-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc26.2-2.3.1.jar) |
+| 26.1, 26.1.1, 26.1.2 | [squadfall-mc26.1.2-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc26.1.2-2.3.1.jar) |
+| 1.21.11 | [squadfall-mc1.21.11-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.11-2.3.1.jar) |
+| 1.21.9, 1.21.10 | [squadfall-mc1.21.10-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.10-2.3.1.jar) |
+| 1.21.6, 1.21.7, 1.21.8 | [squadfall-mc1.21.8-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.8-2.3.1.jar) |
+| 1.21.5 | [squadfall-mc1.21.5-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.5-2.3.1.jar) |
+| 1.21.2, 1.21.3, 1.21.4 | [squadfall-mc1.21.4-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.4-2.3.1.jar) |
+| 1.21, 1.21.1 | [squadfall-mc1.21.1-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.1-2.3.1.jar) |
+| 1.20, 1.20.1 | [squadfall-mc1.20.1-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.20.1-2.3.1.jar) |
+
+3. Put the file in your `mods` folder. On Windows, press Win+R, type `%appdata%\.minecraft` and press Enter. No `mods` folder in there? Make one.
+4. In the Minecraft launcher, pick the Fabric one next to the Play button and start it. You're in the lobby.
+
+You don't need Fabric API. If there's an older `squadfall-` or `squadlobby-` file in the folder, delete it. Your friends need the mod too, the server doesn't.
+
+**No lobby?** Some launchers show their own menu. Click the small **SQUADFALL LOBBY** button at the bottom left, it remembers that.
+
+**Want the normal menu back?** Click **Classic** at the bottom left. **BACK TO SQUADFALL** at the top left brings you back.
+
+**Game doesn't start?** Update Fabric with the installer from step 1. Minecraft 26 needs Fabric Loader 0.18.4 or newer, the older ones 0.16.14. The normal launcher brings its own Java. If you use another one, it's Java 25 for Minecraft 26, 21 for 1.21 and 17 for 1.20.
+
+I started and tried every version on Windows. Mac and Linux should work too, but they aren't tested yet.
+
+There are chat commands too. Type `/sf` in a game to see them. They stay in the mod, the server doesn't get them.
 
 ## Squads
 
@@ -44,38 +78,6 @@ The pass has 100 levels and it's free. You get XP and coins for playing, for cha
 The lobby has 14 themes, and each one has its own music. On AUTO it follows the date, so you get Halloween in October and Christmas in December. Five of them unlock as you level up.
 
 ![Picking a theme](screenshots/themes.jpg)
-
-## Install
-
-Pick the file for your Minecraft version. You don't need Fabric API.
-
-| Minecraft | File | Java | Fabric Loader |
-|---|---|---|---|
-| 26.4, 26.4.1 | `squadfall-mc26.4.1-2.3.1.jar` | 25 | 0.18.4 or newer |
-| 26.3 | `squadfall-mc26.3-2.3.1.jar` | 25 | 0.18.4 or newer |
-| 26.2 | `squadfall-mc26.2-2.3.1.jar` | 25 | 0.18.4 or newer |
-| 26.1, 26.1.1, 26.1.2 | `squadfall-mc26.1.2-2.3.1.jar` | 25 | 0.18.4 or newer |
-| 1.21.11 | `squadfall-mc1.21.11-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
-| 1.21.9, 1.21.10 | `squadfall-mc1.21.10-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
-| 1.21.6, 1.21.7, 1.21.8 | `squadfall-mc1.21.8-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
-| 1.21.5 | `squadfall-mc1.21.5-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
-| 1.21.2, 1.21.3, 1.21.4 | `squadfall-mc1.21.4-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
-| 1.21, 1.21.1 | `squadfall-mc1.21.1-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
-| 1.20, 1.20.1 | `squadfall-mc1.20.1-2.3.1.jar` | 17 or newer | 0.16.14 or newer |
-
-I started and tried every one of these on Windows. Mac and Linux should work too, but they aren't tested yet.
-
-1. Make a Fabric profile in your launcher, for one of the Minecraft versions above.
-2. Download the Squadfall file for that exact version.
-3. Put it in the `mods` folder of that profile.
-4. If there's an older `squadfall-` or `squadlobby-` file in there, delete it.
-5. Start the game.
-
-If your launcher shows its own menu and you don't see the lobby, click the small **SQUADFALL LOBBY** button at the bottom left. It remembers that.
-
-For the normal Minecraft menu, click **Classic** at the bottom left. **BACK TO SQUADFALL** at the top left brings you back.
-
-There are chat commands too. Type `/sf` in a game to see them. They stay in the mod, the server doesn't get them.
 
 ## Read this before you install it
 
