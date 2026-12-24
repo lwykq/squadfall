@@ -1,0 +1,6 @@
+@include ../mc1.20.4/port.rules
+
+# Minecraft 1.20.2: an older way to open a world
+\.checkForBackupAndLoad\(id, \(\) -> mc\.setScreen\(parent\)\); ==> .loadLevel(parent, id);
+[LobbyAvatar.java] \bgetRight\(\) ==> (getX() + getWidth())
+[LobbyAvatar.java] \bgetBottom\(\) ==> (getY() + getHeight())
