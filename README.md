@@ -10,7 +10,7 @@
 
 This is a mod for Minecraft Java. You open the game and you're standing in a lobby, with your friends next to you. When everyone in the squad has hit READY, it counts down from 4 and you all join the same server.
 
-It's for Minecraft 26.2 and 26.3 with Fabric. The server doesn't need the mod. Your friends do, if they want to be in your squad.
+It's for Minecraft 1.20, 1.20.1 and everything from 1.21 to 26.4.1 with Fabric. The server doesn't need the mod. Your friends do, if they want to be in your squad.
 
 ## Squads
 
@@ -47,7 +47,23 @@ The lobby has 14 themes, and each one has its own music. On AUTO it follows the 
 
 ## Install
 
-You need Java 25 and a current Fabric Loader (it was tested with 0.20.1). You don't need Fabric API.
+Pick the file for your Minecraft version. You don't need Fabric API.
+
+| Minecraft | File | Java | Fabric Loader |
+|---|---|---|---|
+| 26.4, 26.4.1 | `squadfall-mc26.4.1-2.3.1.jar` | 25 | 0.18.4 or newer |
+| 26.3 | `squadfall-mc26.3-2.3.1.jar` | 25 | 0.18.4 or newer |
+| 26.2 | `squadfall-mc26.2-2.3.1.jar` | 25 | 0.18.4 or newer |
+| 26.1, 26.1.1, 26.1.2 | `squadfall-mc26.1.2-2.3.1.jar` | 25 | 0.18.4 or newer |
+| 1.21.11 | `squadfall-mc1.21.11-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
+| 1.21.9, 1.21.10 | `squadfall-mc1.21.10-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
+| 1.21.6, 1.21.7, 1.21.8 | `squadfall-mc1.21.8-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
+| 1.21.5 | `squadfall-mc1.21.5-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
+| 1.21.2, 1.21.3, 1.21.4 | `squadfall-mc1.21.4-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
+| 1.21, 1.21.1 | `squadfall-mc1.21.1-2.3.1.jar` | 21 or newer | 0.16.14 or newer |
+| 1.20, 1.20.1 | `squadfall-mc1.20.1-2.3.1.jar` | 17 or newer | 0.16.14 or newer |
+
+I started and tried every one of these on Windows. Mac and Linux should work too, but they aren't tested yet.
 
 1. Make a Fabric profile in your launcher, for one of the Minecraft versions above.
 2. Download the Squadfall file for that exact version.

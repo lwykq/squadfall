@@ -1,15 +1,39 @@
+import javax.inject.Inject
+
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 	id 'maven-publish'
 }
 
-repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
-}
+// Minecraft 26.1 and newer ship with readable names. 1.21.x and older are obfuscated and need the remapping Loom.
+def mcVersion = project.minecraft_version
+def oldNames = mcVersion.startsWith("1.")
+def javaVersion = !oldNames ? 25 : mcVersion.startsWith("1.20") ? 17 : 21
+apply plugin: oldNames ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+// The version folder with the closest name: 26.1.2 uses src/client/mc26.1
+def versionFolder = file("src/client").listFiles().findAll { it.name.startsWith("mc") }.findAll {
+	def v = it.name.substring(2)
+	mcVersion == v || mcVersion.startsWith(v + ".")
+}.max { it.name.length() }
+if (versionFolder == null) throw new GradleException("No src/client/mc* folder for Minecraft " + mcVersion)
+
+// The Minecraft versions each jar was started on. Everything else is refused by Fabric Loader.
+def mcRange = [
+	"1.20.1" : ">=1.20 <=1.20.1",
+	"1.21.1" : ">=1.21 <=1.21.1",
+	"1.21.4" : ">=1.21.2 <=1.21.4",
+	"1.21.5" : "1.21.5",
+	"1.21.8" : ">=1.21.6 <=1.21.8",
+	"1.21.10": ">=1.21.9 <=1.21.10",
+	"1.21.11": "1.21.11",
+	"26.1"   : ">=26.1 <=26.1.2",
+	"26.2"   : "~26.2",
+	"26.3"   : "~26.3",
+	"26.4"   : ">=26.4 <=26.4.1",
+][versionFolder.name.substring(2)]
+if (mcRange == null) throw new GradleException("Add " + versionFolder.name + " to mcRange in build.gradle")
 
 loom {
 	splitEnvironmentSourceSets()
@@ -23,65 +47,150 @@ loom {
 
 	runs {
 		client {
-			runDir "run/mc${project.minecraft_version}" // each version gets its own test folder
+			runDir "run/mc${mcVersion}" // each version gets its own test folder
 			programArgs "--username", "Tester1"
 		}
 		// second test player for squad testing: gradlew runClient2
 		client2 {
 			client()
 			configName = "Client 2"
-			runDir "run2/mc${project.minecraft_version}"
+			runDir "run2/mc${mcVersion}"
 			programArgs "--username", "Tester2"
 		}
 	}
 }
 
-// Shared code lives in src/client/java; the few version-specific files live in src/client/mc<version>.
+// Shared code lives in src/client/java (written for 26.3); version-specific files live in src/client/mc<version>.
+// A version folder can have:
+//   port.rules                        renames applied to a copy of the shared code (Minecraft renames things between versions)
+//   a file with a shared file's path  used instead of the shared one
 // Build another version with:  gradlew build -Pminecraft_version=26.2
+abstract class PortSources extends DefaultTask {
+	@InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+	abstract DirectoryProperty getShared()
+
+	@InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+	abstract DirectoryProperty getVersionFolder()
+
+	@InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+	abstract ConfigurableFileCollection getRuleFiles()
+
+	@OutputDirectory
+	abstract DirectoryProperty getOutput()
+
+	@Inject
+	abstract FileSystemOperations getFs()
+
+	/**
+	 * A rule is one line:  regex ==> replacement      ("\n" in the replacement is a new line)
+	 * [A.java|B.java] in front limits it to those files. "@include ../mc26.1/port.rules" adds another file's rules.
+	 */
+	static List<List<String>> readRules(File f) {
+		List<List<String>> out = []
+		if (!f.exists()) return out
+		for (String line : f.readLines("UTF-8")) {
+			if (line.isBlank() || line.startsWith("#")) continue
+			if (line.startsWith("@include ")) {
+				out.addAll(readRules(new File(f.parentFile, line.substring(9).trim())))
+				continue
+			}
+			String only = ""
+			int end = line.indexOf(".java] ")
+			if (line.startsWith("[") && end > 0) {
+				only = line.substring(1, end + 5)
+				line = line.substring(end + 7)
+			}
+			int i = line.indexOf(" ==> ")
+			if (i < 0) throw new GradleException("Bad rule in " + f + ": " + line)
+			out.add([only, line.substring(0, i), line.substring(i + 5).replace('\\n', '\n')])
+		}
+		return out
+	}
+
+	@TaskAction
+	void port() {
+		File root = shared.get().asFile, ver = versionFolder.get().asFile, to = output.get().asFile
+		fs.delete { it.delete(to) }
+		def rules = readRules(new File(ver, "port.rules"))
+		for (File f : allFiles(root)) {
+			String path = root.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+			if (new File(ver, path).exists()) continue
+			String text = f.getText("UTF-8").replace('\r\n', '\n')
+			for (List<String> r : rules) {
+				if (r[0].isEmpty() || r[0].split('\\|').contains(f.name)) text = text.replaceAll(r[1], r[2])
+			}
+			File target = new File(to, path)
+			target.parentFile.mkdirs()
+			target.setText(text, "UTF-8")
+		}
+	}
+
+	private static List<File> allFiles(File dir) {
+		List<File> out = []
+		for (File f : dir.listFiles()) { if (f.isDirectory()) out.addAll(allFiles(f)); else out.add(f) }
+		return out
+	}
+}
+
+def portSources = tasks.register("portSources", PortSources) {
+	shared.set(file("src/client/java"))
+	it.versionFolder.set(versionFolder)
+	ruleFiles.from(fileTree("src/client") { include "mc*/port.rules" })
+	output.set(layout.buildDirectory.dir("ported/mc${mcVersion}"))
+}
+
 sourceSets {
 	client {
 		java {
-			srcDir "src/client/mc${project.minecraft_version}"
+			srcDirs = [portSources, versionFolder]
 		}
 	}
 }
 
 base {
-	archivesName = "squadfall-mc${project.minecraft_version}"
+	archivesName = "squadfall-mc${mcVersion}"
 }
 
 dependencies {
 	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-	// Fabric API. This is technically optional, but you probably want it anyway.
+	minecraft "com.mojang:minecraft:${mcVersion}"
 	// No Fabric API: Squadfall only needs Fabric Loader, so it runs in more clients/modpacks.
+	if (oldNames) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	} else {
+		implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	}
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
-	def mcDep = "~" + project.minecraft_version
-	inputs.property "mcDep", mcDep
+	def values = ["version": project.version, "mc_dep": mcRange, "java_dep": javaVersion]
+	inputs.properties(values)
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version, "mc_dep": mcDep
+		expand values
+	}
+}
+
+processClientResources {
+	def level = "JAVA_" + javaVersion
+	inputs.property "level", level
+
+	filesMatching("squadlobby.client.mixins.json") {
+		filter { it.replace("JAVA_25", level) }
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+	it.options.release = javaVersion
+	it.options.encoding = "UTF-8"
 }
 
 java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
+	sourceCompatibility = JavaVersion.toVersion(javaVersion)
+	targetCompatibility = JavaVersion.toVersion(javaVersion)
 }
 
 jar {
@@ -99,13 +208,5 @@ publishing {
 		create("mavenJava", MavenPublication) {
 			from components.java
 		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
 	}
 }
