@@ -1,0 +1,19 @@
+@include ../mc26.1/port.rules
+
+# Minecraft 1.21.11: drawing still has its older names
+import net\.minecraft\.client\.gui\.GuiGraphicsExtractor; ==> import net.minecraft.client.gui.GuiGraphics;
+\bGuiGraphicsExtractor\b ==> GuiGraphics
+\b(g|graphics)\.text\( ==> $1.drawString(
+\b(g|graphics)\.centeredText\( ==> $1.drawCenteredString(
+\b(g|graphics)\.textWithWordWrap\( ==> $1.drawWordWrap(
+\b(g|graphics)\.outline\( ==> $1.renderOutline(
+\b(g|graphics)\.skin\( ==> $1.submitSkinRenderState(
+\bextractRenderState\b ==> render
+\bextractBackground\b ==> renderBackground
+\bextractWidgetRenderState\b ==> renderWidget
+\bextractContents\b ==> renderContents
+\bextractPanorama\b ==> renderPanorama
+\bextractBlurredBackground\b ==> renderBlurredBackground
+\bextractMenuBackground\b ==> renderMenuBackground
+addClientSystemMessage\( ==> addMessage(
+new net\.minecraft\.client\.input\.CharacterEvent\(ch\) ==> new net.minecraft.client.input.CharacterEvent(ch, 0)
