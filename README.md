@@ -6,6 +6,8 @@
 
 <p align="center">A lobby for you and your friends, instead of the Minecraft main menu.<br>by lwykq</p>
 
+<p align="center">New versions and other stuff I make: <a href="https://t.me/lwykqs">t.me/lwykqs</a></p>
+
 ![The Squadfall lobby](screenshots/lobby.jpg)
 
 This is a mod for Minecraft Java. You open the game and you're standing in a lobby, with your friends next to you. When everyone in the squad has hit READY, it counts down from 4 and you all join the same server.
@@ -166,6 +168,10 @@ Admins can't open your files or run programs on your PC.
 ### On your own PC
 
 Your level, coins, settings and up to 600 messages are in the `squadlobby` folder in your Minecraft folder. They're not encrypted.
+
+## More from me
+
+[Maximus](https://github.com/lwykq/maximus) is a little emperor penguin who sits on your screen and does stuff on your PC.
 
 ## Build it from the source
 
