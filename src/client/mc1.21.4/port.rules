@@ -1,0 +1,8 @@
+@include ../mc1.21.5/port.rules
+
+# Minecraft 1.21.4
+DynamicTexture\(\(\) -> .*?, (\w+)\)\) ==> DynamicTexture($1))
+new ClickEvent\.RunCommand\((\w+)\) ==> new ClickEvent(ClickEvent.Action.RUN_COMMAND, $1)
+new HoverEvent\.ShowText\( ==> new HoverEvent(HoverEvent.Action.SHOW_TEXT,
+# 1.21.2 and 1.21.3 have an older drawWordWrap
+\b(g|graphics)\.drawWordWrap\( ==> dev.squadlobby.client.compat.Compat.wordWrap($1, 
