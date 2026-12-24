@@ -10,7 +10,7 @@
 
 This is a mod for Minecraft Java. You open the game and you're standing in a lobby, with your friends next to you. When everyone in the squad has hit READY, it counts down from 4 and you all join the same server.
 
-It's free and works with Minecraft 1.20, 1.20.1 and 1.21 to 26.4.1. Read [what it sends and changes](#read-this-before-you-install-it) first, it's important.
+It's free and works with Minecraft 1.20 to 26.4.1. Read [what it sends and changes](#read-this-before-you-install-it) first, it's important.
 
 ## Install
 
@@ -29,6 +29,9 @@ It's free and works with Minecraft 1.20, 1.20.1 and 1.21 to 26.4.1. Read [what i
 | 1.21.5 | [squadfall-mc1.21.5-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.5-2.3.1.jar) |
 | 1.21.2, 1.21.3, 1.21.4 | [squadfall-mc1.21.4-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.4-2.3.1.jar) |
 | 1.21, 1.21.1 | [squadfall-mc1.21.1-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.21.1-2.3.1.jar) |
+| 1.20.5, 1.20.6 | [squadfall-mc1.20.6-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.20.6-2.3.1.jar) |
+| 1.20.3, 1.20.4 | [squadfall-mc1.20.4-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.20.4-2.3.1.jar) |
+| 1.20.2 | [squadfall-mc1.20.2-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.20.2-2.3.1.jar) |
 | 1.20, 1.20.1 | [squadfall-mc1.20.1-2.3.1.jar](https://github.com/lwykq/squadfall/releases/download/v2.3.1/squadfall-mc1.20.1-2.3.1.jar) |
 
 3. Put the file in your `mods` folder. On Windows, press Win+R, type `%appdata%\.minecraft` and press Enter. No `mods` folder in there? Make one.
@@ -40,7 +43,7 @@ You don't need Fabric API. If there's an older `squadfall-` or `squadlobby-` fil
 
 **Want the normal menu back?** Click **Classic** at the bottom left. **BACK TO SQUADFALL** at the top left brings you back.
 
-**Game doesn't start?** Update Fabric with the installer from step 1. Minecraft 26 needs Fabric Loader 0.18.4 or newer, the older ones 0.16.14. The normal launcher brings its own Java. If you use another one, it's Java 25 for Minecraft 26, 21 for 1.21 and 17 for 1.20.
+**Game doesn't start?** Update Fabric with the installer from step 1. Minecraft 26 needs Fabric Loader 0.18.4 or newer, the older ones 0.16.14. The normal launcher brings its own Java. If you use another one, it's Java 25 for Minecraft 26, 21 for 1.20.5 to 1.21.11 and 17 for anything older.
 
 I started and tried every version on Windows. Mac and Linux should work too, but they aren't tested yet.
 

@@ -9,7 +9,7 @@ plugins {
 // Minecraft 26.1 and newer ship with readable names. 1.21.x and older are obfuscated and need the remapping Loom.
 def mcVersion = project.minecraft_version
 def oldNames = mcVersion.startsWith("1.")
-def javaVersion = !oldNames ? 25 : mcVersion.startsWith("1.20") ? 17 : 21
+def javaVersion = !oldNames ? 25 : mcVersion in ["1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4"] ? 17 : 21
 apply plugin: oldNames ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 
 // The version folder with the closest name: 26.1.2 uses src/client/mc26.1
@@ -22,6 +22,9 @@ if (versionFolder == null) throw new GradleException("No src/client/mc* folder f
 // The Minecraft versions each jar was started on. Everything else is refused by Fabric Loader.
 def mcRange = [
 	"1.20.1" : ">=1.20 <=1.20.1",
+	"1.20.2" : "1.20.2",
+	"1.20.4" : ">=1.20.3 <=1.20.4",
+	"1.20.6" : ">=1.20.5 <=1.20.6",
 	"1.21.1" : ">=1.21 <=1.21.1",
 	"1.21.4" : ">=1.21.2 <=1.21.4",
 	"1.21.5" : "1.21.5",
