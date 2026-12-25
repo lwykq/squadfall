@@ -14,6 +14,8 @@ This is a mod for Minecraft Java. You open the game and you're standing in a lob
 
 It's free and works with Minecraft 1.20 to 26.4.1. Read [what it sends and changes](#read-this-before-you-install-it) first, it's important.
 
+If you like it, give it a star at the top of this page. That helps other people find it.
+
 Here's what it looks like (43 seconds, with sound, the names and servers in it are made up):
 
 https://github.com/user-attachments/assets/cb0687b7-26aa-4dbd-bd46-c436d64382cd
